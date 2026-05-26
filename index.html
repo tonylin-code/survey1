@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>國立高雄科技大學｜教師評鑑制度滿意度調查</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;background:#f0f4f8;min-height:100vh;padding-bottom:40px}
+
+/* ── 頂部 Header ── */
+.header{background:linear-gradient(135deg,#1a4d8f 0%,#2563ad 100%);color:#fff;padding:24px 20px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(26,77,143,.3)}
+.header h1{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:4px}
+.header p{font-size:12px;opacity:.85}
+.pg-bar{background:rgba(255,255,255,.2);border-radius:8px;height:6px;margin-top:12px}
+.pg-fill{background:#fff;height:6px;border-radius:8px;transition:width .4s ease}
+.pg-label{font-size:11px;opacity:.75;margin-top:5px}
+
+/* ── 容器 ── */
+.container{max-width:520px;margin:0 auto;padding:16px}
+
+/* ── 設定框 ── */
+.setup-card{background:#fff8e1;border:1.5px solid #f59e0b;border-radius:14px;padding:16px;margin-bottom:16px}
+.setup-card h3{font-size:13px;font-weight:700;color:#92400e;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.setup-card p{font-size:12px;color:#78350f;line-height:1.6;margin-bottom:10px}
+.setup-card input{width:100%;border:1.5px solid #fcd34d;border-radius:8px;padding:10px 12px;font-size:12px;font-family:monospace;background:#fffbeb;color:#1a1a1a;outline:none}
+.setup-card input:focus{border-color:#d97706}
+.url-row{display:flex;align-items:center;gap:6px;margin:6px 0 10px;font-size:11px;color:#92400e}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#9ca3af}
+.dot.ok{background:#16a34a}.dot.ng{background:#dc2626}
+.save-btn{width:100%;padding:10px;border:none;border-radius:8px;background:#d97706;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.save-btn:hover{background:#b45309}
+
+/* ── 節標題 ── */
+.sec-title{font-size:14px;font-weight:700;color:#1a4d8f;padding:10px 14px;background:#e8f0fa;border-radius:10px;margin-bottom:14px;border-left:4px solid #1a4d8f}
+
+/* ── 問題卡片 ── */
+.q-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.q-text{font-size:13px;color:#1e293b;line-height:1.6;margin-bottom:12px;font-weight:500}
+.q-num{color:#1a4d8f;font-weight:700;margin-right:4px}
+.err{color:#dc2626;font-size:11px;margin-top:6px;display:none}
+
+/* ── Likert ── */
+.likert-hdr{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-bottom:5px;padding:0 2px}
+.likert{display:flex;gap:5px}
+.lopt{flex:1;display:flex;flex-direction:column;align-items:center}
+.lopt input{display:none}
+.lopt label{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;border:1.5px solid #e2e8f0;border-radius:10px;font-size:12px;color:#64748b;cursor:pointer;transition:all .15s;background:#fafafa;font-weight:500}
+.lopt input:checked+label{background:#1a4d8f;color:#fff;border-color:#1a4d8f;font-weight:700;transform:scale(1.05)}
+.lopt label:hover{border-color:#1a4d8f;color:#1a4d8f;background:#e8f0fa}
+
+/* ── Radio ── */
+.radio-group{display:flex;flex-direction:column;gap:7px}
+.radio-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer;background:#fafafa;transition:all .15s}
+.radio-item input{accent-color:#1a4d8f;width:16px;height:16px;flex-shrink:0}
+.radio-item.sel{border-color:#1a4d8f;background:#e8f0fa}
+.radio-item span{font-size:13px;color:#1e293b}
+
+/* ── 學院 Grid ── */
+.college-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cg-item{padding:9px 8px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer;background:#fafafa;text-align:center;font-size:12px;color:#1e293b;line-height:1.3;transition:all .15s}
+.cg-item.sel{border-color:#1a4d8f;background:#e8f0fa;color:#1a4d8f;font-weight:600}
+.cg-item:hover{border-color:#93c5fd}
+
+/* ── 文字輸入 ── */
+.text-input{width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:13px;background:#fafafa;color:#1e293b;font-family:inherit;outline:none;transition:border .15s}
+.text-input:focus{border-color:#1a4d8f;background:#fff}
+textarea.text-input{min-height:80px;resize:vertical;line-height:1.6}
+
+/* ── 按鈕列 ── */
+.btn-row{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;padding:13px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-next{background:#1a4d8f;color:#fff;box-shadow:0 4px 12px rgba(26,77,143,.25)}
+.btn-next:hover{background:#163f75}
+.btn-prev{background:#fff;color:#475569;border:1.5px solid #e2e8f0}
+.btn-prev:hover{background:#f8fafc}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ── section 顯示 ── */
+.section{display:none}
+.section.active{display:block}
+
+/* ── 傳送中 ── */
+.sending-bar{background:#e8f0fa;border-radius:10px;padding:12px;font-size:13px;color:#1a4d8f;text-align:center;margin-top:12px;display:none}
+
+/* ── 完成頁 ── */
+.done-wrap{display:none;text-align:center;padding:30px 16px}
+.done-icon{font-size:56px;margin-bottom:14px;color:#16a34a}
+.done-title{font-size:20px;font-weight:700;color:#1e293b;margin-bottom:8px}
+.done-msg{font-size:13px;color:#64748b;line-height:1.7;margin-bottom:20px}
+.done-status{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;font-size:12px;color:#475569;text-align:left;margin-bottom:20px;line-height:1.8}
+.again-btn{padding:12px 28px;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;color:#475569;font-size:13px;cursor:pointer;font-family:inherit}
+.again-btn:hover{background:#f1f5f9}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 22px;border-radius:20px;font-size:13px;white-space:nowrap;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>國立高雄科技大學<br>教師評鑑制度滿意度調查</h1>
+  <p>匿名問卷，所有資料僅供整體分析使用</p>
+  <div class="pg-bar"><div class="pg-fill" id="pgBar" style="width:14%"></div></div>
+  <div class="pg-label" id="pgLabel">第 1 節，共 7 節</div>
+</div>
+
+<div class="container">
+
+  <!-- ★ 管理員設定框 -->
+  <div class="setup-card" id="setup-card">
+    <h3>⚙️ 管理員設定（填答者請忽略）</h3>
+    <p>請將 Google Apps Script 網址貼入下方，問卷資料才能自動存入 Google Sheets。設定一次即可，之後不需要重複填寫。</p>
+    <input type="text" id="gas-input" placeholder="https://script.google.com/macros/s/......./exec" autocomplete="off" spellcheck="false">
+    <div class="url-row"><div class="dot" id="url-dot"></div><span id="url-txt">尚未設定</span></div>
+    <button class="save-btn" onclick="saveUrl()">儲存設定</button>
+  </div>
+
+  <!-- S0 基本資料 -->
+  <div class="section active" id="s0">
+    <div class="sec-title">一、基本資料</div>
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">1.</span>所屬學院</div>
+      <div class="college-grid" id="college-grid"></div>
+      <div class="err" id="e-college">請選擇所屬學院</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">2.</span>職稱</div>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="rank" value="教授"><span>教授</span></label>
+        <label class="radio-item"><input type="radio" name="rank" value="副教授"><span>副教授</span></label>
+        <label class="radio-item"><input type="radio" name="rank" value="助理教授"><span>助理教授</span></label>
+        <label class="radio-item"><input type="radio" name="rank" value="講師"><span>講師</span></label>
+      </div>
+      <div class="err" id="e-rank">請選擇職稱</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">3.</span>年資（在高科大，含原三校）</div>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="years" value="5年以下"><span>5 年以下</span></label>
+        <label class="radio-item"><input type="radio" name="years" value="6-10年"><span>6–10 年</span></label>
+        <label class="radio-item"><input type="radio" name="years" value="11-15年"><span>11–15 年</span></label>
+        <label class="radio-item"><input type="radio" name="years" value="16-20年"><span>16–20 年</span></label>
+        <label class="radio-item"><input type="radio" name="years" value="21年以上"><span>21 年以上</span></label>
+      </div>
+      <div class="err" id="e-years">請選擇年資</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">4.</span>最近一次評鑑時間（例：2024年）</div>
+      <input type="text" class="text-input" id="last-eval" placeholder="例：2024年" maxlength="20">
+    </div>
+    <div class="btn-row"><button class="btn btn-next" onclick="goNext(0)">下一節 →</button></div>
+  </div>
+
+  <!-- S1 教學 -->
+  <div class="section" id="s1">
+    <div class="sec-title">二、教學評鑑滿意度（TA/TB）</div>
+    <div id="ta-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(1)">← 上一節</button>
+      <button class="btn btn-next" onclick="goNext(1)">下一節 →</button>
+    </div>
+  </div>
+
+  <!-- S2 研究 -->
+  <div class="section" id="s2">
+    <div class="sec-title">三、研究評鑑滿意度（RA/RB）</div>
+    <div id="ra-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(2)">← 上一節</button>
+      <button class="btn btn-next" onclick="goNext(2)">下一節 →</button>
+    </div>
+  </div>
+
+  <!-- S3 服務 -->
+  <div class="section" id="s3">
+    <div class="sec-title">四、服務與輔導評鑑滿意度（SA/SB）</div>
+    <div id="sa-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(3)">← 上一節</button>
+      <button class="btn btn-next" onclick="goNext(3)">下一節 →</button>
+    </div>
+  </div>
+
+  <!-- S4 執行 -->
+  <div class="section" id="s4">
+    <div class="sec-title">五、執行與行政負擔</div>
+    <div id="ex-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(4)">← 上一節</button>
+      <button class="btn btn-next" onclick="goNext(4)">下一節 →</button>
+    </div>
+  </div>
+
+  <!-- S5 整體 -->
+  <div class="section" id="s5">
+    <div class="sec-title">六、整體評價</div>
+    <div id="ov-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(5)">← 上一節</button>
+      <button class="btn btn-next" onclick="goNext(5)">下一節 →</button>
+    </div>
+  </div>
+
+  <!-- S6 開放 -->
+  <div class="section" id="s6">
+    <div class="sec-title">七、開放式建議</div>
+    <div id="open-qs"></div>
+    <div class="sending-bar" id="sending">⏳ 傳送中，請稍候…</div>
+    <div class="btn-row">
+      <button class="btn btn-prev" onclick="goPrev(6)">← 上一節</button>
+      <button class="btn btn-next" id="submit-btn" onclick="submitSurvey()">送出問卷 ✓</button>
+    </div>
+  </div>
+
+  <!-- 完成頁 -->
+  <div class="done-wrap" id="done">
+    <div class="done-icon">✅</div>
+    <div class="done-title">感謝您的填答！</div>
+    <div class="done-msg">您的意見已成功送出，將作為本校<br>精進評鑑制度之重要依據。</div>
+    <div class="done-status" id="done-status"></div>
+    <button class="again-btn" onclick="resetSurvey()">再填一份（新受測者）</button>
+  </div>
+
+</div><!-- /container -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GAS_KEY = 'nkust_gas_url';
+
+const colleges = ['工學院','智慧機電學院','電機與資訊學院','海事學院','水圈學院','商業智慧學院','管理學院','海洋商務學院','財務金融學院','創新設計學院','外語學院','共同教育學院','高瞻科技不分系學士學程','國際學院'];
+const taQ = ['教學評鑑指標（如授課、教材、教學意見調查等）之整體設計合理','教學評鑑能真實反映教師之教學表現','教學評鑑制度能兼顧不同教學型態（如一般課程、英語授課、遠距教學）','教學基本項目（如授課時數、大綱上傳、成績繳交等）作為必要指標之設計合理','教學特色項目（如教學補助、教學獎勵、研習、指導專題等）能充分反映教學貢獻','教學評鑑整體計分方式具公平性','整體而言，我對教學評鑑制度感到滿意'];
+const raQ = ['研究評鑑指標（如論文、計畫、產學合作等）之整體設計合理','研究評鑑能真實反映教師之研究表現','評鑑制度能兼顧不同學門領域（理工、商管、人文）之差異','評鑑制度對於多元研究成果（如：專利、產學合作）的鼓勵程度','「基本項目達成一定數量即可獲高分」之門檻設定合理','高階研究成果（如頂級期刊、主持計畫）之加分機制合理','研究項目整體計分方式具公平性','整體而言，我對研究評鑑制度感到滿意'];
+const saQ = ['服務與輔導評鑑項目設計之完整性與反映實際投入程度','評鑑制度能兼顧不同類型服務（行政、學生輔導、校外服務）','評鑑制度能兼顧服務品質與服務量','指導學生競賽、社團或實習納入評鑑具合理性','服務與輔導項目整體計分方式具公平性','整體而言，我對服務與輔導評鑑制度感到滿意'];
+const exQ = ['評鑑期間（三年計算）設計合理','評鑑系統（教師學習歷程系統）操作便利','評鑑流程與時間安排合理','整體而言，評鑑制度未造成過度行政負擔'];
+const ovQ = ['整體而言，我對本校教師評鑑制度感到滿意','教師評鑑制度有助於提升教師教學與研究發展（或專業成長）'];
+const openQ = ['原「指導學生職場實習課程」目前列於「服務與輔導」項下，建議調整至「教學」面向之「教學輔導」類別。您認為此調整是否合宜？請說明您的看法。','現行期刊論文（RA1）與研討會論文（RA2）之計分權重存在明顯差異，是否有必要重新調整兩者之配分比例？請說明您的看法。','RB1 項目可考量取消「第一作者」或「通訊作者」之限制，以反映跨領域合作研究。您是否認同？','關於學術影響力指標（RA17），建議增列「期刊編輯（Editor）」等工作內容。您是否認同？','建議於「服務與輔導」類增列「榮獲績優實習輔導老師」之評鑑項目。您是否認同？','您認為目前教師評鑑制度最需要優先改善之處為何？','針對教學、研究或服務與輔導等面向，您是否有其他具體修正建議？'];
+
+let cur = 0;
+
+function getUrl() { try { return localStorage.getItem(GAS_KEY) || ''; } catch(e) { return ''; } }
+
+function saveUrl() {
+  const v = document.getElementById('gas-input').value.trim();
+  if (!v) { toast('請先貼上網址'); return; }
+  if (!v.startsWith('https://script.google.com')) { toast('網址格式不正確'); return; }
+  try { localStorage.setItem(GAS_KEY, v); } catch(e) {}
+  updateDot(v);
+  toast('✅ 設定已儲存');
+}
+
+function updateDot(url) {
+  const dot = document.getElementById('url-dot');
+  const txt = document.getElementById('url-txt');
+  if (url) { dot.className = 'dot ok'; txt.textContent = '已設定，資料將自動存入 Google Sheets'; }
+  else { dot.className = 'dot'; txt.textContent = '尚未設定'; }
+}
+
+function buildColleges() {
+  document.getElementById('college-grid').innerHTML =
+    colleges.map(c => `<div class="cg-item" onclick="pickC(this,'${c}')">${c}</div>`).join('');
+}
+
+function pickC(el, v) {
+  document.querySelectorAll('.cg-item').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel'); el.dataset.v = v;
+}
+
+function buildLikert(cid, qs, p) {
+  document.getElementById(cid).innerHTML = qs.map((q, i) => `
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">${i+1}.</span>${q}</div>
+      <div class="likert-hdr"><span>非常不滿意</span><span>非常滿意</span></div>
+      <div class="likert">${[1,2,3,4,5].map(v=>`<div class="lopt"><input type="radio" name="${p}${i}" id="${p}${i}_${v}" value="${v}"><label for="${p}${i}_${v}">${v}</label></div>`).join('')}</div>
+      <div class="err" id="e-${p}${i}">請選擇一個選項</div>
+    </div>`).join('');
+}
+
+function buildOpen() {
+  document.getElementById('open-qs').innerHTML = openQ.map((q, i) => `
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">${i+1}.</span>${q}</div>
+      <textarea class="text-input" id="open${i}" placeholder="請輸入您的意見（選填）" rows="3"></textarea>
+    </div>`).join('');
+}
+
+function initAll() {
+  buildColleges();
+  buildLikert('ta-qs', taQ, 'ta');
+  buildLikert('ra-qs', raQ, 'ra');
+  buildLikert('sa-qs', saQ, 'sa');
+  buildLikert('ex-qs', exQ, 'ex');
+  buildLikert('ov-qs', ovQ, 'ov');
+  buildOpen();
+  document.querySelectorAll('.radio-item').forEach(el => {
+    el.addEventListener('click', function() {
+      const n = this.querySelector('input').name;
+      document.querySelectorAll(`[name="${n}"]`).forEach(x => x.closest('.radio-item').classList.remove('sel'));
+      this.classList.add('sel');
+    });
+  });
+  const saved = getUrl();
+  if (saved) document.getElementById('gas-input').value = saved;
+  updateDot(saved);
+}
+
+function updatePg() {
+  document.getElementById('pgBar').style.width = Math.round(((cur+1)/7)*100) + '%';
+  document.getElementById('pgLabel').textContent = `第 ${cur+1} 節，共 7 節`;
+}
+
+function gv(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; }
+function gl(p, n) { return Array.from({length:n}, (_,i) => { const el = document.querySelector(`input[name="${p}${i}"]:checked`); return el ? parseInt(el.value) : null; }); }
+
+function validate(idx) {
+  let ok = true;
+  if (idx === 0) {
+    const c = document.querySelector('.cg-item.sel');
+    show('e-college', !c); if (!c) ok = false;
+    show('e-rank', !gv('rank')); if (!gv('rank')) ok = false;
+    show('e-years', !gv('years')); if (!gv('years')) ok = false;
+  }
+  const map = [[1,taQ,'ta'],[2,raQ,'ra'],[3,saQ,'sa'],[4,exQ,'ex'],[5,ovQ,'ov']];
+  for (const [si,qs,p] of map) {
+    if (idx === si) {
+      for (let i = 0; i < qs.length; i++) {
+        const el = document.querySelector(`input[name="${p}${i}"]:checked`);
+        show(`e-${p}${i}`, !el); if (!el) ok = false;
+      }
+    }
+  }
+  return ok;
+}
+
+function show(id, visible) { document.getElementById(id).style.display = visible ? 'block' : 'none'; }
+
+function goNext(idx) {
+  if (!validate(idx)) { toast('請完成所有必填選項'); return; }
+  cur = idx + 1;
+  document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === cur));
+  updatePg(); window.scrollTo(0, 0);
+}
+
+function goPrev(idx) {
+  cur = idx - 1;
+  document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === cur));
+  updatePg(); window.scrollTo(0, 0);
+}
+
+async function submitSurvey() {
+  const btn = document.getElementById('submit-btn');
+  const bar = document.getElementById('sending');
+  btn.disabled = true; btn.textContent = '傳送中…'; bar.style.display = 'block';
+
+  const col = document.querySelector('.cg-item.sel');
+  const resp = {
+    ts: new Date().toISOString(),
+    college: col ? (col.dataset.v || col.textContent) : '',
+    rank: gv('rank') || '',
+    years: gv('years') || '',
+    lastEval: document.getElementById('last-eval').value || '',
+    ta: gl('ta', taQ.length),
+    ra: gl('ra', raQ.length),
+    sa: gl('sa', saQ.length),
+    ex: gl('ex', exQ.length),
+    ov: gl('ov', ovQ.length),
+    open: Array.from({length: openQ.length}, (_, i) => (document.getElementById('open'+i)||{}).value || '')
+  };
+
+  const url = getUrl();
+  let gasOk = false, gasMsg = '';
+  if (url) {
+    try {
+      const r = await fetch(url, { method: 'POST', body: JSON.stringify(resp) });
+      const j = await r.json();
+      gasOk = j.status === 'ok';
+      gasMsg = gasOk ? '✅ 資料已成功儲存至 Google Sheets' : '⚠️ Google Sheets 回傳錯誤，請聯繫管理員';
+    } catch(e) {
+      gasMsg = '⚠️ 網路錯誤，資料未能送達（' + e.message + '）';
+    }
+  } else {
+    gasMsg = '⚠️ 尚未設定 Google Apps Script 網址';
+  }
+
+  bar.style.display = 'none'; btn.disabled = false; btn.textContent = '送出問卷 ✓';
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('done-status').innerHTML =
+    `<b>填答時間：</b>${new Date().toLocaleString('zh-TW')}<br><b>傳送狀態：</b>${gasMsg}`;
+  window.scrollTo(0, 0);
+}
+
+function resetSurvey() {
+  document.getElementById('done').style.display = 'none';
+  document.querySelectorAll('.section').forEach((s, i) => { s.style.display=''; s.classList.toggle('active', i===0); });
+  document.querySelectorAll('input[type=radio]').forEach(x => x.checked = false);
+  document.querySelectorAll('textarea').forEach(x => x.value = '');
+  document.querySelectorAll('.cg-item, .radio-item').forEach(x => x.classList.remove('sel'));
+  document.getElementById('last-eval').value = '';
+  cur = 0; updatePg(); window.scrollTo(0, 0);
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+initAll(); updatePg();
+</script>
+</body>
+</html>
